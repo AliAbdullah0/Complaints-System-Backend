@@ -48,7 +48,7 @@ async def getSimilar(id: int):
     scored = []
     for c in complaints:
         if c.id == id:
-            continue  # skip itself
+            continue  
         overlap = len(target_words & set(c.description.lower().split()))
         if overlap > 0:
             scored.append({"id": c.id, "subject": c.subject, "score": overlap})
